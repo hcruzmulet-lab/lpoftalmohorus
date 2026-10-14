@@ -154,7 +154,50 @@
   animation-play-state: paused;
 }
 
+/* Aparición al hacer scroll (componente Reveal) */
+.reveal-pending {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.reveal-pending.reveal-in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
+}
+
+/* Línea dorada del proceso: se dibuja al aparecer */
+.process-line {
+  transform-origin: left;
+}
+
+.reveal-pending .process-line {
+  transform: scaleX(0);
+}
+
+.reveal-pending.reveal-in .process-line {
+  transform: scaleX(1);
+  transition: transform 1s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--reveal-delay, 0ms) + 150ms);
+}
+
+/* Zoom lento sobre fotos */
+@keyframes ken-burns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+.ken-burns {
+  animation: ken-burns 18s ease-in-out infinite alternate;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .ken-burns,
   .iris-fibers,
   .rise,
   .animate-marquee {

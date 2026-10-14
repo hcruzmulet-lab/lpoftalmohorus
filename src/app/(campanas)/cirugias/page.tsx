@@ -5,6 +5,8 @@ import { LeadForm } from "@/components/campaign/LeadForm";
 import { InterestButton } from "@/components/campaign/InterestButton";
 import { testimonials } from "@/components/landing/Testimonials";
 import { campaigns } from "@/lib/campaigns";
+import { Reveal } from "@/components/motion/Reveal";
+import { CountUp } from "@/components/motion/CountUp";
 
 export const metadata: Metadata = {
   title: "Cirugía ocular en Quito | Dra. Yelín Vento Rojas",
@@ -46,14 +48,14 @@ export default function CirugiasPage() {
       <section className="bg-horus-mist">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:px-6 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-16 lg:py-20">
           <div>
-            <h1 className="font-display text-[clamp(2.25rem,4.6vw,3.75rem)] font-bold leading-[1.05] text-ink">
+            <h1 className="rise font-display text-[clamp(2.25rem,4.6vw,3.75rem)] font-bold leading-[1.05] text-ink">
               Cirugía ocular con la <span className="text-horus">Dra. Yelín Vento Rojas</span>
             </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft">
+            <p className="rise mt-6 max-w-xl text-lg leading-relaxed text-ink-soft" style={{ "--d": "90ms" } as React.CSSProperties}>
               Catarata, pterigión, cirugía refractiva, queratocono y cirugía de
               párpados en Quito. Agenda tu valoración y te explicamos tu caso.
             </p>
-            <dl className="mt-10 grid max-w-lg grid-cols-3 gap-4">
+            <dl className="rise mt-10 grid max-w-lg grid-cols-3 gap-4" style={{ "--d": "180ms" } as React.CSSProperties}>
               {[
                 { value: "15+", label: "Años de trayectoria" },
                 { value: "99%", label: "Cirugías exitosas" },
@@ -61,7 +63,7 @@ export default function CirugiasPage() {
               ].map((s) => (
                 <div key={s.label}>
                   <dt className="sr-only">{s.label}</dt>
-                  <dd className="font-display text-3xl font-bold text-horus">{s.value}</dd>
+                  <dd className="font-display text-3xl font-bold text-horus"><CountUp value={s.value} /></dd>
                   <dd className="mt-1 text-sm text-ink-soft">{s.label}</dd>
                 </div>
               ))}
@@ -76,12 +78,14 @@ export default function CirugiasPage() {
       {/* Cirugías */}
       <section className="bg-white py-24 md:py-28">
         <div className="mx-auto max-w-7xl px-4 md:px-6">
+          <Reveal>
           <h2 className="max-w-2xl font-display text-3xl font-bold text-ink md:text-[2.5rem]">
             Cirugías que realizamos
           </h2>
-          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          </Reveal>
+          <Reveal as="ul" stagger={60} className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {surgeries.map((s) => (
-              <li key={s.id} className="flex flex-col rounded-2xl bg-horus-mist p-7">
+              <li key={s.id} className="flex flex-col rounded-2xl bg-horus-mist p-7 transition-transform duration-300 hover:-translate-y-1">
                 <h3 className="font-display text-xl font-semibold text-ink">{s.name}</h3>
                 <p className="mt-3 flex-1 text-[15px] leading-relaxed text-ink-soft">{s.description}</p>
                 <InterestButton
@@ -94,22 +98,25 @@ export default function CirugiasPage() {
                 </InterestButton>
               </li>
             ))}
-          </ul>
+          </Reveal>
         </div>
       </section>
 
       {/* Proceso */}
       <section className="bg-ink py-24 text-white md:py-28">
         <div className="mx-auto max-w-7xl px-4 md:px-6">
+          <Reveal>
           <h2 className="font-display text-3xl font-bold md:text-[2.5rem]">Así es el camino a tu cirugía</h2>
-          <ol className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
+          </Reveal>
+          <Reveal as="ol" stagger={140} className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
             {steps.map((step) => (
-              <li key={step.title} className="border-t-2 border-gold/70 pt-6 lg:pr-10">
+              <li key={step.title} className="relative pt-6 lg:pr-10">
+                <span aria-hidden="true" className="process-line absolute inset-x-0 top-0 h-0.5 bg-gold/70" />
                 <h3 className="font-display text-xl font-semibold text-gold">{step.title}</h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-white/80">{step.text}</p>
               </li>
             ))}
-          </ol>
+          </Reveal>
         </div>
       </section>
 
@@ -117,7 +124,9 @@ export default function CirugiasPage() {
       <section className="bg-white py-24 md:py-28">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 md:px-6 lg:grid-cols-[1fr_1.4fr] lg:items-center">
           <div>
+            <Reveal>
             <h2 className="font-display text-3xl font-bold text-ink md:text-[2.5rem]">Pacientes que ya ven mejor</h2>
+            </Reveal>
             <p className="mt-5 flex items-center gap-2 text-lg text-ink-soft">
               <span className="font-display text-2xl font-bold text-ink">4.9</span>
               <span className="flex gap-0.5" aria-label="5 estrellas">
@@ -128,7 +137,7 @@ export default function CirugiasPage() {
               +500 reseñas en Google
             </p>
           </div>
-          <div className="grid gap-5 md:grid-cols-2">
+          <Reveal stagger={90} className="grid gap-5 md:grid-cols-2">
             {proof.map((t) => (
               <figure key={t.name} className="rounded-2xl bg-horus-mist p-7">
                 <blockquote className="text-[15px] leading-relaxed text-ink">&ldquo;{t.content}&rdquo;</blockquote>
@@ -138,15 +147,17 @@ export default function CirugiasPage() {
                 </figcaption>
               </figure>
             ))}
-          </div>
+          </Reveal>
         </div>
       </section>
 
       {/* Preguntas frecuentes */}
       <section className="bg-horus-mist py-24 md:py-28">
         <div className="mx-auto max-w-3xl px-4 md:px-6">
+          <Reveal>
           <h2 className="font-display text-3xl font-bold text-ink md:text-[2.5rem]">Preguntas frecuentes</h2>
-          <div className="mt-10 space-y-3">
+          </Reveal>
+          <Reveal stagger={60} className="mt-10 space-y-3">
             {faqs.map((f) => (
               <details key={f.q} className="group rounded-2xl bg-white p-6 open:pb-7">
                 <summary className="cursor-pointer list-none font-display text-lg font-semibold text-ink [&::-webkit-details-marker]:hidden">
@@ -155,7 +166,7 @@ export default function CirugiasPage() {
                 <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">{f.a}</p>
               </details>
             ))}
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -163,7 +174,7 @@ export default function CirugiasPage() {
       <section className="bg-white py-24 md:py-28">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 md:px-6 lg:grid-cols-2 lg:items-center lg:gap-16">
           <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
-            <Image src="/dr1.jpeg" alt="La Dra. Vento Rojas trabajando con el microscopio quirúrgico" fill sizes="(min-width: 1024px) 600px, 100vw" className="object-cover" />
+            <Image src="/dr1.jpeg" alt="La Dra. Vento Rojas trabajando con el microscopio quirúrgico" fill sizes="(min-width: 1024px) 600px, 100vw" className="ken-burns object-cover" />
           </div>
           <LeadForm campaign="cirugias" title="Da el primer paso hoy" surface="mist" />
         </div>

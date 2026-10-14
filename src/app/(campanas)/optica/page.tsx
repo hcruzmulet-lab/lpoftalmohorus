@@ -4,6 +4,7 @@ import { ArrowRight, Eye, Glasses, Layers } from "lucide-react";
 import { LeadForm } from "@/components/campaign/LeadForm";
 import { InterestButton } from "@/components/campaign/InterestButton";
 import { opticaPromo } from "@/lib/campaigns";
+import { Reveal } from "@/components/motion/Reveal";
 
 export const metadata: Metadata = {
   title: "Óptica en Quito: examen visual y lentes | OFTALMO HORUS",
@@ -44,15 +45,15 @@ export default function OpticaPage() {
       <section className="bg-horus-mist">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:px-6 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-16 lg:py-20">
           <div>
-            <h1 className="font-display text-[clamp(2.25rem,4.8vw,3.9rem)] font-bold leading-[1.05] text-ink">
+            <h1 className="rise font-display text-[clamp(2.25rem,4.8vw,3.9rem)] font-bold leading-[1.05] text-ink">
               Mídete la vista y <span className="text-horus">estrena lentes</span>
             </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft">
+            <p className="rise mt-6 max-w-xl text-lg leading-relaxed text-ink-soft" style={{ "--d": "90ms" } as React.CSSProperties}>
               Examen visual con especialistas, monturas y lunas en un solo lugar,
               dentro de un centro oftalmológico.
             </p>
-            <div className="relative mt-10 hidden aspect-[16/10] max-w-xl overflow-hidden rounded-2xl lg:block">
-              <Image src="/dra3.jpeg" alt="Examen visual con lámpara de hendidura" fill priority sizes="560px" className="object-cover object-[62%_center]" />
+            <div className="rise relative mt-10 hidden aspect-[16/10] max-w-xl overflow-hidden rounded-2xl lg:block" style={{ "--d": "180ms" } as React.CSSProperties}>
+              <Image src="/dra3.jpeg" alt="Examen visual con lámpara de hendidura" fill priority sizes="560px" className="ken-burns object-cover object-[62%_center]" />
             </div>
           </div>
           <div id="formulario" className="scroll-mt-24">
@@ -77,12 +78,14 @@ export default function OpticaPage() {
       {/* Qué incluye */}
       <section className="bg-white py-24 md:py-28">
         <div className="mx-auto max-w-7xl px-4 md:px-6">
+          <Reveal>
           <h2 className="max-w-2xl font-display text-3xl font-bold text-ink md:text-[2.5rem]">
             Todo para ver bien, en un solo lugar
           </h2>
-          <ul className="mt-12 grid gap-5 md:grid-cols-3">
+          </Reveal>
+          <Reveal as="ul" stagger={90} className="mt-12 grid gap-5 md:grid-cols-3">
             {offer.map((o) => (
-              <li key={o.title} className="flex flex-col rounded-2xl bg-horus-mist p-7">
+              <li key={o.title} className="flex flex-col rounded-2xl bg-horus-mist p-7 transition-transform duration-300 hover:-translate-y-1">
                 <span className="grid size-12 place-items-center rounded-xl bg-horus text-white">
                   <o.icon className="size-6" aria-hidden="true" />
                 </span>
@@ -108,36 +111,41 @@ export default function OpticaPage() {
                 </InterestButton>
               </li>
             ))}
-          </ul>
+          </Reveal>
         </div>
       </section>
 
       {/* Proceso */}
       <section className="bg-ink py-24 text-white md:py-28">
         <div className="mx-auto max-w-7xl px-4 md:px-6">
+          <Reveal>
           <h2 className="font-display text-3xl font-bold md:text-[2.5rem]">Tus lentes en tres pasos</h2>
-          <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-0">
+          </Reveal>
+          <Reveal as="ol" stagger={160} className="mt-12 grid gap-10 md:grid-cols-3 md:gap-0">
             {steps.map((s) => (
-              <li key={s.title} className="border-t-2 border-gold/70 pt-6 md:pr-10">
+              <li key={s.title} className="relative pt-6 md:pr-10">
+                <span aria-hidden="true" className="process-line absolute inset-x-0 top-0 h-0.5 bg-gold/70" />
                 <h3 className="font-display text-xl font-semibold text-gold">{s.title}</h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-white/80">{s.text}</p>
               </li>
             ))}
-          </ol>
+          </Reveal>
         </div>
       </section>
 
       {/* Cierre */}
       <section className="bg-white py-24 md:py-28">
         <div className="mx-auto max-w-2xl px-4 md:px-6">
+          <Reveal>
           <h2 className="font-display text-3xl font-bold text-ink md:text-[2.5rem]">¿Hace cuánto no te mides la vista?</h2>
+          </Reveal>
           <p className="mt-5 text-lg leading-relaxed text-ink-soft">
             Si ves borroso, te cansas al leer o tus lentes ya no te sirven,
             es momento de un examen.
           </p>
-          <div className="mt-10">
+          <Reveal className="mt-10">
             <LeadForm campaign="optica" surface="mist" />
-          </div>
+          </Reveal>
         </div>
       </section>
     </>
