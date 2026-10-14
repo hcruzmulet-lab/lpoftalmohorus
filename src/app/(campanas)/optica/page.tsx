@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowRight, Eye, Glasses, Layers } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { LeadForm } from "@/components/campaign/LeadForm";
 import { InterestButton } from "@/components/campaign/InterestButton";
 import { opticaPromo } from "@/lib/campaigns";
@@ -20,16 +20,18 @@ export const metadata: Metadata = {
 };
 
 // Confirmar con la óptica los tipos de lunas que vende.
+// Fotos: StockSnap CC0 (ver docs/stock-credits.md).
 const offer: {
-  icon: typeof Eye;
+  image: string;
+  alt: string;
   interest: string;
   title: string;
   text: string;
   chips?: string[];
 }[] = [
-  { icon: Eye, interest: "examen", title: "Examen visual", text: "Medimos tu vista con equipos de diagnóstico y te entregamos tu receta." },
-  { icon: Glasses, interest: "lentes-receta", title: "Monturas", text: "Elige la montura que va contigo, con asesoría para tu rostro y tu receta." },
-  { icon: Layers, interest: "lentes-receta", title: "Lunas para cada necesidad", text: "Elige el tratamiento según tu receta y tu día a día.", chips: ["Antirreflejo", "Filtro de luz azul", "Fotocromáticas", "Progresivas"] },
+  { image: "/stock/optica-examen.webp", alt: "Primer plano de un ojo verde", interest: "examen", title: "Examen visual", text: "Medimos tu vista con equipos de diagnóstico y te entregamos tu receta." },
+  { image: "/stock/optica-monturas.webp", alt: "Montura de lentes negra sobre una mesa", interest: "lentes-receta", title: "Monturas", text: "Elige la montura que va contigo, con asesoría para tu rostro y tu receta." },
+  { image: "/stock/optica-lunas.webp", alt: "Lentes de lectura dorados sobre una libreta", interest: "lentes-receta", title: "Lunas para cada necesidad", text: "Elige el tratamiento según tu receta y tu día a día.", chips: ["Antirreflejo", "Filtro de luz azul", "Fotocromáticas", "Progresivas"] },
 ];
 
 const steps = [
@@ -85,11 +87,12 @@ export default function OpticaPage() {
           </Reveal>
           <Reveal as="ul" stagger={90} className="mt-12 grid gap-5 md:grid-cols-3">
             {offer.map((o) => (
-              <li key={o.title} className="flex flex-col rounded-2xl bg-horus-mist p-7 transition-transform duration-300 hover:-translate-y-1">
-                <span className="grid size-12 place-items-center rounded-xl bg-horus text-white">
-                  <o.icon className="size-6" aria-hidden="true" />
-                </span>
-                <h3 className="mt-5 font-display text-xl font-semibold text-ink">{o.title}</h3>
+              <li key={o.title} className="group flex flex-col overflow-hidden rounded-2xl bg-horus-mist transition-transform duration-300 hover:-translate-y-1">
+                <div className="relative aspect-[4/3] overflow-hidden">
+                  <Image src={o.image} alt={o.alt} fill sizes="(min-width: 768px) 400px, 100vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
+                </div>
+                <div className="flex flex-1 flex-col p-7">
+                <h3 className="font-display text-xl font-semibold text-ink">{o.title}</h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">{o.text}</p>
                 {o.chips && (
                   <ul className="mt-4 flex flex-wrap gap-2">
@@ -109,6 +112,7 @@ export default function OpticaPage() {
                   Me interesa
                   <ArrowRight className="size-4" aria-hidden="true" />
                 </InterestButton>
+                </div>
               </li>
             ))}
           </Reveal>
@@ -135,17 +139,22 @@ export default function OpticaPage() {
 
       {/* Cierre */}
       <section className="bg-white py-24 md:py-28">
-        <div className="mx-auto max-w-2xl px-4 md:px-6">
-          <Reveal>
-          <h2 className="font-display text-3xl font-bold text-ink md:text-[2.5rem]">¿Hace cuánto no te mides la vista?</h2>
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 md:px-6 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-16">
+          <Reveal className="relative aspect-[4/3] overflow-hidden rounded-2xl lg:aspect-[4/5]">
+            <Image src="/stock/optica-lentes-nuevos.webp" alt="Mujer sonriendo mientras muestra sus lentes nuevos" fill sizes="(min-width: 1024px) 560px, 100vw" className="ken-burns object-cover" />
           </Reveal>
-          <p className="mt-5 text-lg leading-relaxed text-ink-soft">
-            Si ves borroso, te cansas al leer o tus lentes ya no te sirven,
-            es momento de un examen.
-          </p>
-          <Reveal className="mt-10">
-            <LeadForm campaign="optica" surface="mist" />
-          </Reveal>
+          <div>
+            <Reveal>
+            <h2 className="font-display text-3xl font-bold text-ink md:text-[2.5rem]">¿Hace cuánto no te mides la vista?</h2>
+            </Reveal>
+            <p className="mt-5 text-lg leading-relaxed text-ink-soft">
+              Si ves borroso, te cansas al leer o tus lentes ya no te sirven,
+              es momento de un examen.
+            </p>
+            <Reveal className="mt-10">
+              <LeadForm campaign="optica" surface="mist" />
+            </Reveal>
+          </div>
         </div>
       </section>
     </>

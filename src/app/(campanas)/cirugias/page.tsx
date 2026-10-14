@@ -68,6 +68,9 @@ export default function CirugiasPage() {
                 </div>
               ))}
             </dl>
+            <div className="rise relative mt-10 hidden aspect-[16/9] max-w-xl overflow-hidden rounded-2xl lg:block" style={{ "--d": "270ms" } as React.CSSProperties}>
+              <Image src="/stock/cirugias-pareja.webp" alt="Pareja de adultos mayores sonriendo en un parque" fill priority sizes="560px" className="ken-burns object-cover" />
+            </div>
           </div>
           <div id="formulario" className="scroll-mt-24">
             <LeadForm campaign="cirugias" title="Agenda tu valoración" />
@@ -98,6 +101,28 @@ export default function CirugiasPage() {
                 </InterestButton>
               </li>
             ))}
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Mensaje con foto */}
+      <section className="bg-horus-mist py-20 md:py-24">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 md:px-6 lg:grid-cols-2 lg:items-center lg:gap-16">
+          <Reveal className="relative aspect-[16/10] overflow-hidden rounded-2xl">
+            <Image src="/stock/cirugias-ojo.webp" alt="Primer plano de un ojo con luz cálida" fill sizes="(min-width: 1024px) 600px, 100vw" className="ken-burns object-cover" />
+          </Reveal>
+          <Reveal stagger={90}>
+            <h2 className="font-display text-3xl font-bold text-ink md:text-[2.5rem]">
+              Tus ojos merecen manos especialistas
+            </h2>
+            <p className="mt-5 max-w-lg text-lg leading-relaxed text-ink-soft">
+              Cada cirugía empieza con una valoración completa. Te explicamos
+              tu caso, tus opciones y los tiempos de recuperación antes de decidir.
+            </p>
+            <a href="#formulario" className="mt-8 inline-flex h-12 items-center justify-center gap-2 rounded-[10px] bg-horus px-6 text-[15px] font-semibold text-white transition-[background-color,transform] duration-200 hover:bg-horus-deep active:translate-y-px">
+              Agenda tu valoración
+              <ArrowRight className="size-[18px]" aria-hidden="true" />
+            </a>
           </Reveal>
         </div>
       </section>
