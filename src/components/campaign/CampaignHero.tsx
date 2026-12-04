@@ -51,7 +51,7 @@ export function CampaignHero({
             />
           </div>
         </div>
-        <div id="formulario" className="scroll-mt-24">
+        <div id="formulario">
           {children}
         </div>
       </div>
