@@ -9,7 +9,7 @@ const steps = [
 
 export function OpticaStrip() {
   return (
-    <section id="optica" className="scroll-mt-20 bg-[#f3efe9] py-12 md:py-14">
+    <section id="optica" className="bg-[#f3efe9] py-12 md:py-14">
       <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 md:px-6 lg:flex-row lg:items-center lg:justify-between">
         <div className="max-w-md">
           <p className="text-[13px] font-semibold uppercase tracking-[0.26em] text-gold-ink">Óptica</p>

@@ -1,10 +1,9 @@
 export { Header } from "./Header";
-export { Hero } from "./Hero";
-export { Services } from "./Services";
-export { Highlights } from "./Highlights";
-export { Technology } from "./Technology";
-export { Specialist } from "./Specialist";
+export { LensHero } from "./LensHero";
+export { ServicesEditorial } from "./ServicesEditorial";
+export { TechnologyGallery } from "./TechnologyGallery";
+export { OpticaStrip } from "./OpticaStrip";
+export { DoctorStory } from "./DoctorStory";
+export { Patients } from "./Patients";
 export { Appointment } from "./Appointment";
-export { Testimonials } from "./Testimonials";
-export { CTA } from "./CTA";
 export { Footer } from "./Footer";

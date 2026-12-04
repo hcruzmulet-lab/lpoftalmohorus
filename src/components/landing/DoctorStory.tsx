@@ -6,7 +6,7 @@ import { credentialIcons } from "./credentialIcons";
 
 export function DoctorStory() {
   return (
-    <section id="doctora" className="scroll-mt-20 bg-[#f3efe9] py-16 md:py-20">
+    <section id="doctora" className="bg-[#f3efe9] py-16 md:py-20">
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 md:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
         <Reveal>
           <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-[#c1b9af]">

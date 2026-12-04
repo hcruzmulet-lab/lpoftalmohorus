@@ -150,7 +150,7 @@ export function TechnologyGallery() {
   }
 
   return (
-    <section id="tecnologia" className="scroll-mt-20 bg-ink py-16 md:py-20">
+    <section id="tecnologia" className="bg-ink py-16 md:py-20">
       <div className="mx-auto max-w-7xl px-4 md:px-6">
         <Heading />
         <p className="mt-4 text-[15px] text-white/60">Desliza para ver los equipos →</p>

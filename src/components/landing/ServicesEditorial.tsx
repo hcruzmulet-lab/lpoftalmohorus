@@ -40,7 +40,7 @@ export function ServicesEditorial() {
   const current = serviceCatalog.find((s) => s.id === open) ?? serviceCatalog[0];
 
   return (
-    <section id="servicios" className="scroll-mt-20 bg-white py-16 md:py-20">
+    <section id="servicios" className="bg-white py-16 md:py-20">
       <div className="mx-auto max-w-7xl px-4 md:px-6">
         <div className="grid items-end gap-6 lg:grid-cols-[1.15fr_1fr]">
           <div>

@@ -16,5 +16,5 @@ export function SmoothScroll() {
   }, []);
 
   if (!enabled) return null;
-  return <ReactLenis root options={{ autoRaf: true, lerp: 0.09, anchors: { offset: -80 } }} />;
+  return <ReactLenis root options={{ autoRaf: true, lerp: 0.09, anchors: true }} />;
 }

@@ -112,7 +112,7 @@ export function Appointment() {
   const today = new Date().toISOString().split("T")[0];
 
   return (
-    <section id="citas" className="scroll-mt-20 bg-horus py-16 md:py-20">
+    <section id="citas" className="bg-horus py-16 md:py-20">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 md:px-6 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
         <div>
           <p className="text-[13px] font-semibold uppercase tracking-[0.26em] text-white/70">Contacto</p>
