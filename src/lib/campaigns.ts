@@ -79,3 +79,14 @@ export const drYelinSocial: SocialProfile[] = [
 
 // Vacío = la sección de contenido destacado no se muestra.
 export const drYelinFeatured: FeaturedLink[] = [];
+
+/** Perfiles reales: se descartan los de relleno que apuntan a la portada de la red. */
+export function realSocialProfiles(list: SocialProfile[] = drYelinSocial): SocialProfile[] {
+  return list.filter((s) => {
+    try {
+      return new URL(s.url).pathname.replace(/\/+$/, "") !== "";
+    } catch {
+      return false;
+    }
+  });
+}

@@ -15,6 +15,7 @@ export const services = [
   { id: "laser", name: "Corrección Láser" },
   { id: "glaucoma", name: "Tratamiento de Glaucoma" },
   { id: "pediatrica", name: "Oftalmología Pediátrica" },
+  { id: "otras-cirugias", name: "Otras cirugías" },
 ] as const;
 
 export type ServiceId = (typeof services)[number]["id"];

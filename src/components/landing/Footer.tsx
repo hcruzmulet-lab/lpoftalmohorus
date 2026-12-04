@@ -1,32 +1,36 @@
-import { MapPin, Phone, Mail, Clock, Facebook, Instagram, Linkedin } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, Facebook, Instagram, Music2, type LucideIcon } from "lucide-react";
 import { Logo } from "./Logo";
 import { contact } from "./site";
+import { serviceCatalog } from "@/lib/content";
+import { realSocialProfiles } from "@/lib/campaigns";
 
 const footerLinks = {
   menu: [
     { name: "Inicio", href: "#inicio" },
     { name: "Servicios", href: "#servicios" },
-    { name: "Especialista", href: "#especialista" },
     { name: "Tecnología", href: "#tecnologia" },
-    { name: "Testimonios", href: "#testimonios" },
+    { name: "Óptica", href: "#optica" },
+    { name: "La doctora", href: "#doctora" },
+    { name: "Contacto", href: "#citas" },
   ],
-  servicios: [
-    { name: "Cirugía de Cataratas", href: "#servicios" },
-    { name: "Corrección Láser", href: "#servicios" },
-    { name: "Tratamiento de Glaucoma", href: "#servicios" },
-    { name: "Oftalmología Pediátrica", href: "#servicios" },
-  ],
+  servicios: serviceCatalog.map((s) => ({ name: s.title, href: "#servicios" })),
   legal: [
     { name: "Términos y condiciones", href: "#" },
     { name: "Política de privacidad", href: "#" },
   ],
 };
 
-const socialLinks = [
-  { icon: Facebook, href: "#", label: "Facebook" },
-  { icon: Instagram, href: "#", label: "Instagram" },
-  { icon: Linkedin, href: "#", label: "LinkedIn" },
-];
+const socialIcons: Record<string, LucideIcon> = {
+  Instagram,
+  TikTok: Music2,
+  Facebook,
+};
+
+const socialLinks = realSocialProfiles().map((s) => ({
+  icon: socialIcons[s.network] ?? Instagram,
+  href: s.url,
+  label: s.network,
+}));
 
 export function Footer() {
   return (
@@ -41,18 +45,22 @@ export function Footer() {
               Centro oftalmológico en Quito dedicado a transformar vidas a
               través de la mejor atención visual.
             </p>
+            {socialLinks.length > 0 && (
             <div className="mt-6 flex gap-2">
               {socialLinks.map((s) => (
                 <a
                   key={s.label}
                   href={s.href}
                   aria-label={s.label}
-                  className="grid size-10 place-items-center rounded-[10px] bg-white/[0.08] transition-colors hover:bg-horus"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="grid size-10 place-items-center rounded-full bg-white/[0.08] transition-colors hover:bg-horus"
                 >
                   <s.icon className="size-[18px]" aria-hidden="true" />
                 </a>
               ))}
             </div>
+            )}
           </div>
 
           <nav aria-label="Menú del pie">

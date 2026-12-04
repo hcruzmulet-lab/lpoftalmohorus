@@ -123,7 +123,7 @@ export function LeadForm({
 
   if (status === "done") {
     return (
-      <div className={cn("rounded-2xl p-6 sm:p-8", card)} role="status">
+      <div className={cn("rounded-3xl p-6 sm:p-8", card)} role="status">
         <CheckCircle2 className="size-10 text-horus" aria-hidden="true" />
         <p ref={doneHeading} tabIndex={-1} className="mt-4 font-display text-2xl font-bold text-ink focus:outline-none">
           Listo, te escribimos por WhatsApp
@@ -131,7 +131,7 @@ export function LeadForm({
         <p className="mt-2 text-[15px] leading-relaxed text-ink-soft">
           Si la conversación no se abrió, tócala aquí y envía el mensaje.
         </p>
-        <a href={waLink} target="_blank" rel="noopener noreferrer" className={cn(btn.primary, "mt-6 w-full")}>
+        <a href={waLink} target="_blank" rel="noopener noreferrer" className={cn(btn.primary, "mt-6 w-full rounded-full")}>
           <MessageCircle className="size-[18px]" aria-hidden="true" />
           Abrir WhatsApp
         </a>
@@ -140,8 +140,8 @@ export function LeadForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className={cn("rounded-2xl p-6 sm:p-8", card)}>
-      {title && <h2 className="font-display text-2xl font-bold text-ink">{title}</h2>}
+    <form onSubmit={handleSubmit} noValidate className={cn("rounded-3xl p-6 shadow-[0_24px_60px_-30px_rgba(29,20,51,0.25)] sm:p-8", card)}>
+      {title && <h2 className="font-display text-2xl font-extrabold tracking-[-0.02em] text-ink">{title}</h2>}
 
       <div className={cn("grid gap-5 sm:grid-cols-2", title && "mt-6")}>
         <div className="sm:col-span-2">
@@ -200,7 +200,7 @@ export function LeadForm({
         </p>
       </div>
 
-      <button type="submit" disabled={status === "sending"} className={cn(btn.primary, "mt-6 h-14 w-full text-base disabled:opacity-70")}>
+      <button type="submit" disabled={status === "sending"} className={cn(btn.primary, "mt-6 h-14 w-full rounded-full text-base disabled:opacity-70")}>
         <MessageCircle className="size-[18px]" aria-hidden="true" />
         {status === "sending" ? "Enviando…" : submitLabel}
       </button>

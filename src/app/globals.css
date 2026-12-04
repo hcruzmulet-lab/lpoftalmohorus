@@ -7,7 +7,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-figtree);
-  --font-display: var(--font-sora);
+  --font-display: var(--font-manrope);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -154,10 +154,234 @@
   animation-play-state: paused;
 }
 
+/* Aparición al hacer scroll (componente Reveal) */
+.reveal-pending {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.reveal-pending.reveal-in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
+}
+
+/* Línea dorada del proceso: se dibuja al aparecer */
+.process-line {
+  transform-origin: left;
+}
+
+.reveal-pending .process-line {
+  transform: scaleX(0);
+}
+
+.reveal-pending.reveal-in .process-line {
+  transform: scaleX(1);
+  transition: transform 1s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--reveal-delay, 0ms) + 150ms);
+}
+
+/* Zoom lento sobre fotos */
+@keyframes ken-burns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+.ken-burns {
+  animation: ken-burns 18s ease-in-out infinite alternate;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .ken-burns,
   .iris-fibers,
   .rise,
   .animate-marquee {
     animation: none;
   }
+}
+
+/* ── Portada "A través del lente" ─────────────────────────────── */
+/* Geometría en px: la calcula LensHero (--W, --H, --gw, --gh, --cy, --lx, --rx, --r, --fs, --pw, --ph, --px, --py). */
+/* Valores de respaldo antes de que cargue JS: mismas fórmulas que LensHero.layout() */
+.lens-hero {
+  --W: 100vw;
+  --H: calc(100svh - 72px);
+  --gw: min(92vw, 560px);
+  --gh: calc(var(--gw) * 0.36667);
+  --cy: calc(var(--H) * 0.44);
+  --r: calc(var(--gw) * 0.15);
+  --rx: calc(50vw + var(--gw) * 0.25);
+  --lx: calc(50vw - var(--gw) * 0.25);
+  --fs: 23vw;
+  --ph: calc(var(--H) * 0.85);
+  --pw: calc(var(--ph) * 0.66719);
+  --px: calc(var(--rx) - var(--pw) * 0.47);
+  --py: calc(var(--cy) - var(--ph) * 0.33);
+}
+@media (min-width: 768px) {
+  .lens-hero {
+    --gw: min(66vw, calc(var(--H) * 1.3), 1200px);
+    --cy: calc(var(--H) * 0.46);
+    --fs: min(24vw, calc(var(--H) * 0.4), 440px);
+  }
+}
+@media (min-width: 1024px) {
+  .lens-hero { --ph: calc(var(--H) * 1.3); }
+}
+.lens-stage {
+  background: radial-gradient(120% 90% at 50% 40%, #f7f4fb 0%, #ebe5f4 55%, #e2dbef 100%);
+}
+.lens-zoom {
+  transform-origin: var(--rx, 50%) var(--cy, 50%);
+  transform: scale(var(--s, 1));
+  will-change: transform;
+}
+.lens-frame { opacity: var(--frame, 1); }
+.lens-copy { opacity: var(--copy, 1); }
+
+/* Palabra que se desplaza detrás de los lentes */
+.lens-word-layer {
+  position: absolute;
+  inset: 0;
+  animation: lens-fade-in 1.4s 0.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.lens-word-layer--in {
+  -webkit-mask:
+    radial-gradient(circle var(--r) at var(--lx) var(--cy), #000 99%, transparent 100%),
+    radial-gradient(circle var(--r) at var(--rx) var(--cy), #000 99%, transparent 100%);
+  mask:
+    radial-gradient(circle var(--r) at var(--lx) var(--cy), #000 99%, transparent 100%),
+    radial-gradient(circle var(--r) at var(--rx) var(--cy), #000 99%, transparent 100%);
+}
+.lens-word {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(var(--cy, 50%) - var(--gh, 200px) * 0.06);
+  translate: 0 -50%;
+  text-align: center;
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  font-weight: 800;
+  font-size: var(--fs, 12rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  user-select: none;
+  animation: lens-drift 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.lens-word--out {
+  color: #fff;
+  /* Desenfoque fijo: la capa se rasteriza una vez y solo se desplaza (compositor) */
+  filter: blur(clamp(3px, calc(var(--fs, 200px) * 0.02), 8px)) drop-shadow(0 10px 30px rgba(29, 20, 51, 0.12));
+  backface-visibility: hidden;
+}
+.lens-word--in { color: var(--color-ink); }
+@keyframes lens-drift {
+  from { transform: translateX(-7%); }
+  to { transform: translateX(7%); }
+}
+@keyframes lens-fade-in {
+  from { opacity: 0; }
+}
+
+/* Lentes */
+.lens-glasses {
+  position: absolute;
+  left: calc(50% - var(--gw) / 2);
+  top: calc(var(--cy) - var(--gh) / 2);
+  width: var(--gw);
+  height: var(--gh);
+  animation: lens-in 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes lens-in {
+  from { opacity: 0; scale: 0.92; }
+}
+.lens-sheen { animation: lens-sheen 7s 1.2s ease-in-out infinite; }
+@keyframes lens-sheen {
+  0% { transform: translateX(0); }
+  45%, 100% { transform: translateX(320px); }
+}
+.lens-shadow {
+  position: absolute;
+  left: calc(50% - var(--gw) * 0.42);
+  top: calc(var(--cy) + var(--gh) * 0.4);
+  width: calc(var(--gw) * 0.84);
+  height: calc(var(--gh) * 0.16);
+  background: radial-gradient(closest-side, rgba(29, 20, 51, 0.12), transparent);
+}
+.lens-kicker { top: calc(var(--cy) - var(--gh) * 0.06 - var(--fs) * 0.5 - 2.25rem); }
+.lens-foot { top: calc(var(--cy) + var(--gh) * 0.5 + 2.5rem); }
+
+/* Cristal que crece: escala el círculo y desescala su contenido */
+.lens-portal {
+  position: absolute;
+  left: calc(var(--rx) - var(--r));
+  top: calc(var(--cy) - var(--r));
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2);
+  border-radius: 50%;
+  overflow: hidden;
+  opacity: var(--doc, 0);
+  transform: scale(var(--s, 1));
+  will-change: transform, opacity;
+}
+.lens-portal-inner {
+  position: absolute;
+  left: calc(var(--r) - var(--rx));
+  top: calc(var(--r) - var(--cy));
+  width: var(--W);
+  height: var(--H);
+  transform-origin: var(--rx) var(--cy);
+  transform: scale(var(--inv, 1));
+  will-change: transform;
+}
+
+/* Escena de la doctora: fondo del color de la foto para que no se note el borde */
+.lens-scene {
+  --cl: max(1.5rem, calc((var(--W) - 80rem) / 2 + 1.5rem));
+  background: #c1b9af;
+}
+.lens-photo {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18%), linear-gradient(180deg, transparent 0, #000 9%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0, #000 18%), linear-gradient(180deg, transparent 0, #000 9%);
+  mask-composite: intersect;
+  position: absolute;
+  left: var(--px);
+  top: var(--py);
+  width: var(--pw);
+  height: var(--ph);
+  max-width: none;
+}
+.lens-scene-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, #f3efe9 0%, #f3efe9 30%, rgba(243, 239, 233, 0) 56%);
+}
+.lens-scene-copy { position: absolute; inset-inline: 1.25rem; bottom: 1.75rem; }
+.lens-reveal {
+  opacity: var(--reveal, 0);
+  transform: translateY(calc((1 - var(--reveal, 0)) * 24px));
+}
+@media (min-width: 1024px) {
+  .lens-scene {
+    background: linear-gradient(90deg, #f3efe9 0, #e4ddd5 calc(var(--px) - 120px), #c1b9af calc(var(--px) + 80px));
+  }
+  .lens-scene-fade { display: none; }
+  .lens-scene-copy {
+    inset-inline: auto;
+    bottom: auto;
+    left: var(--cl);
+    top: 50%;
+    translate: 0 -50%;
+    width: min(36rem, calc(var(--px) - var(--cl) - 1rem));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lens-word, .lens-sheen, .lens-glasses, .lens-word-layer { animation: none; }
 }

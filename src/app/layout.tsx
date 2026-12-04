@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
-import { Sora, Figtree } from "next/font/google";
+import { Figtree, Manrope } from "next/font/google";
+import "lenis/dist/lenis.css";
 import "./globals.css";
+import { SmoothScroll } from "@/components/motion/SmoothScroll";
 
-const sora = Sora({
-  variable: "--font-sora",
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["500", "700", "800"],
   display: "swap",
 });
 
@@ -48,8 +50,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className="scroll-smooth">
-      <body className={`${sora.variable} ${figtree.variable} font-sans antialiased`}>
+    <html lang="es">
+      <body className={`${figtree.variable} ${manrope.variable} font-sans antialiased`}>
+        <SmoothScroll />
         {children}
       </body>
     </html>

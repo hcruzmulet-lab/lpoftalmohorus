@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Phone, Mail, MapPin, Clock, Send, CheckCircle2, MessageCircle } from "lucide-react";
 import {
@@ -111,15 +112,15 @@ export function Appointment() {
   const today = new Date().toISOString().split("T")[0];
 
   return (
-    <section id="citas" className="bg-horus-mist py-24 md:py-28">
-      <div className="mx-auto grid max-w-7xl gap-12 px-4 md:px-6 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+    <section id="citas" className="bg-horus py-16 md:py-20">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 md:px-6 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
         <div>
-          <h2 className="font-display text-3xl font-bold text-ink md:text-[2.5rem]">
+          <p className="text-[13px] font-semibold uppercase tracking-[0.26em] text-white/70">Contacto</p>
+          <h2 className="mt-3 font-display text-[clamp(2.2rem,4vw,3.6rem)] font-extrabold leading-[1.04] tracking-[-0.03em] text-white">
             Agenda tu cita
           </h2>
-          <p className="mt-4 max-w-lg text-lg leading-relaxed text-ink-soft">
-            Completa tus datos y envíalos por WhatsApp. Nuestro equipo confirma
-            tu cita en menos de 24 horas.
+          <p className="mt-4 max-w-lg text-lg leading-relaxed text-white/85">
+            Completa tus datos y envíalos por WhatsApp. Te confirmamos en menos de 24 horas.
           </p>
 
           {sentLink ? (
@@ -268,51 +269,68 @@ export function Appointment() {
           )}
         </div>
 
-        {/* Mapa y contacto */}
-        <div className="flex flex-col gap-5">
-          <div className="relative min-h-[360px] flex-1 overflow-hidden rounded-2xl bg-white">
-            <iframe
-              title="Ubicación de OFTALMO HORUS Center en Quito"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.7975!2d-78.4678!3d-0.1807!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMMKwMTAnNTAuNSJTIDc4wrAyOCcwNC4xIlc!5e0!3m2!1ses!2sec!4v1234567890"
-              className="absolute inset-0 size-full border-0"
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
+        {/* Foto de la doctora con los datos de contacto */}
+        <div className="relative aspect-[4/5] self-start overflow-hidden rounded-3xl bg-[#c1b9af]">
+          {/* Recorte por encima de la marca de agua del estudio */}
+          <Image
+            src="/dra/bata-sentada-sonrisa.jpg"
+            alt="Dra. Yelín Vento Rojas sonriendo, con bata blanca"
+            fill
+            sizes="(min-width: 1024px) 560px, 100vw"
+            className="object-cover object-[50%_20%]"
+          />
+          <div className="absolute inset-x-3 bottom-3 rounded-2xl bg-white/95 p-5 backdrop-blur sm:inset-x-4 sm:bottom-4">
+            <ul className="grid gap-4 text-[15px] text-ink sm:grid-cols-2">
+              <li className="flex items-start gap-3">
+                <MapPin className="mt-0.5 size-5 shrink-0 text-horus" aria-hidden="true" />
+                <span>
+                  {contact.addressLine}
+                  <br />
+                  <span className="text-ink-soft">{contact.city}</span>
+                </span>
+              </li>
+              <li className="flex items-start gap-3">
+                <Clock className="mt-0.5 size-5 shrink-0 text-horus" aria-hidden="true" />
+                <span>
+                  {contact.hours[0]}
+                  <br />
+                  <span className="text-ink-soft">{contact.hours[1]}</span>
+                </span>
+              </li>
+              <li className="flex items-center gap-3">
+                <Phone className="size-5 shrink-0 text-horus" aria-hidden="true" />
+                <a href={contact.phoneHref} className="hover:text-horus">
+                  {contact.phoneDisplay}
+                </a>
+              </li>
+              <li className="flex items-center gap-3">
+                <Mail className="size-5 shrink-0 text-horus" aria-hidden="true" />
+                <a href={`mailto:${contact.email}`} className="break-all hover:text-horus">
+                  {contact.email}
+                </a>
+              </li>
+            </ul>
+            <p className="mt-4 border-t border-line pt-3 text-sm font-semibold text-ink">
+              Emergencias oculares 24/7 ·{" "}
+              <a href={contact.phoneHref} className="text-horus hover:text-horus-deep">
+                Llamar ahora
+              </a>
+            </p>
           </div>
-          <ul className="grid gap-5 rounded-2xl bg-white p-6 sm:grid-cols-2">
-            <li className="flex items-start gap-3">
-              <MapPin className="mt-0.5 size-5 shrink-0 text-horus" aria-hidden="true" />
-              <span className="text-[15px] text-ink">
-                {contact.addressLine}
-                <br />
-                <span className="text-ink-soft">{contact.city}</span>
-              </span>
-            </li>
-            <li className="flex items-start gap-3">
-              <Clock className="mt-0.5 size-5 shrink-0 text-horus" aria-hidden="true" />
-              <span className="text-[15px] text-ink">
-                {contact.hours[0]}
-                <br />
-                <span className="text-ink-soft">{contact.hours[1]}</span>
-              </span>
-            </li>
-            <li className="flex items-center gap-3">
-              <Phone className="size-5 shrink-0 text-horus" aria-hidden="true" />
-              <a href={contact.phoneHref} className="text-[15px] text-ink hover:text-horus">
-                {contact.phoneDisplay}
-              </a>
-            </li>
-            <li className="flex items-center gap-3">
-              <Mail className="size-5 shrink-0 text-horus" aria-hidden="true" />
-              <a
-                href={`mailto:${contact.email}`}
-                className="break-all text-[15px] text-ink hover:text-horus"
-              >
-                {contact.email}
-              </a>
-            </li>
-          </ul>
+        </div>
+      </div>
+
+      {/* Mapa */}
+      <div className="mx-auto mt-10 max-w-7xl px-4 md:px-6">
+        <div className="relative h-[320px] overflow-hidden rounded-2xl bg-white">
+          <iframe
+            title="Ubicación de OFTALMO HORUS Center en Quito"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.7975!2d-78.4678!3d-0.1807!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMMKwMTAnNTAuNSJTIDc4wrAyOCcwNC4xIlc!5e0!3m2!1ses!2sec!4v1234567890"
+            className="absolute inset-0 size-full border-0"
+            allowFullScreen
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
         </div>
       </div>
     </section>
