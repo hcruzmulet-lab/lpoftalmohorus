@@ -1,21 +1,18 @@
 import { MapPin, Phone, Mail, Clock, Facebook, Instagram, Linkedin } from "lucide-react";
 import { Logo } from "./Logo";
 import { contact } from "./site";
+import { serviceCatalog } from "@/lib/content";
 
 const footerLinks = {
   menu: [
     { name: "Inicio", href: "#inicio" },
     { name: "Servicios", href: "#servicios" },
-    { name: "Especialista", href: "#especialista" },
     { name: "Tecnología", href: "#tecnologia" },
-    { name: "Testimonios", href: "#testimonios" },
+    { name: "Óptica", href: "#optica" },
+    { name: "La doctora", href: "#doctora" },
+    { name: "Contacto", href: "#citas" },
   ],
-  servicios: [
-    { name: "Cirugía de Cataratas", href: "#servicios" },
-    { name: "Corrección Láser", href: "#servicios" },
-    { name: "Tratamiento de Glaucoma", href: "#servicios" },
-    { name: "Oftalmología Pediátrica", href: "#servicios" },
-  ],
+  servicios: serviceCatalog.map((s) => ({ name: s.title, href: "#servicios" })),
   legal: [
     { name: "Términos y condiciones", href: "#" },
     { name: "Política de privacidad", href: "#" },
