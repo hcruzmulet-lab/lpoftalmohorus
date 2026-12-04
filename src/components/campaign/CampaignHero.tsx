@@ -37,7 +37,7 @@ export function CampaignHero({
             {lead}
           </p>
           <div
-            className="rise relative mt-8 aspect-[16/10] max-w-xl overflow-hidden rounded-3xl bg-[#c1b9af]"
+            className="rise relative mt-8 hidden aspect-[16/10] max-w-xl overflow-hidden rounded-3xl bg-[#c1b9af] lg:block"
             style={{ "--d": "180ms" } as React.CSSProperties}
           >
             <Image
