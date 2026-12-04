@@ -41,7 +41,7 @@ const items: {
 
 export function Services() {
   return (
-    <section id="servicios" className="bg-white py-24 md:py-28">
+    <section id="servicios" className="bg-white py-16 md:py-20">
       <div className="mx-auto max-w-7xl px-4 md:px-6">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="font-display text-3xl font-bold text-ink md:text-[2.5rem]">
@@ -57,7 +57,7 @@ export function Services() {
           </p>
         </div>
 
-        <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {items.map((s) => (
             <li
               key={s.id}

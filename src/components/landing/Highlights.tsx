@@ -13,7 +13,7 @@ const reasons = [
 
 export function Highlights() {
   return (
-    <section aria-label="Por qué elegirnos" className="bg-white pb-24 md:pb-28">
+    <section aria-label="Por qué elegirnos" className="bg-white pb-16 md:pb-20">
       <div className="mx-auto grid max-w-7xl gap-5 px-4 sm:grid-cols-2 md:px-6 lg:grid-cols-4">
         {/* Valoración */}
         <article className="relative flex min-h-[260px] flex-col overflow-hidden rounded-2xl bg-horus-mist p-7">

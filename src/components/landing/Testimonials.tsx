@@ -73,7 +73,7 @@ function TestimonialCard({
 
 export function Testimonials() {
   return (
-    <section id="testimonios" className="overflow-hidden bg-white py-24 md:py-28">
+    <section id="testimonios" className="overflow-hidden bg-white py-16 md:py-20">
       <div className="mx-auto max-w-7xl px-4 md:px-6">
         <div className="grid items-end gap-10 lg:grid-cols-[1fr_auto]">
           <div className="max-w-xl">
@@ -97,7 +97,7 @@ export function Testimonials() {
         </div>
       </div>
 
-      <div className="mt-14 [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)]">
+      <div className="mt-10 [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)]">
         <div className="animate-marquee flex w-max gap-5 pl-5 motion-reduce:w-auto motion-reduce:overflow-x-auto motion-reduce:pb-4">
           {testimonials.map((t) => (
             <TestimonialCard key={t.name} t={t} />

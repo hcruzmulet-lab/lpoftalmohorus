@@ -30,7 +30,7 @@ export const credentials = [
 
 export function Specialist() {
   return (
-    <section id="especialista" className="bg-horus-mist py-24 md:py-28">
+    <section id="especialista" className="bg-horus-mist py-16 md:py-20">
       <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 md:px-6 lg:grid-cols-2 lg:gap-20">
         {/* Foto */}
         <div className="relative">

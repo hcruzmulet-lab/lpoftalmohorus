@@ -1,6 +1,5 @@
 import {
   Header,
-  Hero,
   Services,
   Highlights,
   Technology,
@@ -10,13 +9,14 @@ import {
   CTA,
   Footer,
 } from "@/components/landing";
+import { LensHero } from "@/components/landing/LensHero";
 
 export default function Home() {
   return (
     <>
       <Header />
       <main>
-        <Hero />
+        <LensHero />
         <Services />
         <Highlights />
         <Specialist />
