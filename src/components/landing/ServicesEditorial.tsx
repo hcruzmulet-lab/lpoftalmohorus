@@ -1,11 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRight, Plus } from "lucide-react";
 import { serviceCatalog, type ServiceEntry } from "@/lib/content";
 import { selectService } from "./site";
 import { cn } from "@/lib/utils";
+import { nextOpenRow } from "@/lib/service-rows";
+
+// Solo con puntero que hace hover (escritorio) el hover y el foco abren filas.
+const HOVER_QUERY = "(min-width: 1024px) and (hover: hover)";
 
 function BookButton({ entry, className }: { entry: ServiceEntry; className?: string }) {
   return (
@@ -37,6 +41,15 @@ function Chips({ items }: { items?: string[] }) {
 
 export function ServicesEditorial() {
   const [open, setOpen] = useState(serviceCatalog[0].id);
+  const [hoverCapable, setHoverCapable] = useState(false);
+
+  useEffect(() => {
+    const media = window.matchMedia(HOVER_QUERY);
+    const sync = () => setHoverCapable(media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
   const current = serviceCatalog.find((s) => s.id === open) ?? serviceCatalog[0];
 
   return (
@@ -64,9 +77,9 @@ export function ServicesEditorial() {
                     type="button"
                     aria-expanded={isOpen}
                     aria-controls={`servicio-${entry.id}`}
-                    onClick={() => setOpen(isOpen && !window.matchMedia("(min-width: 1024px)").matches ? "" : entry.id)}
-                    onMouseEnter={() => setOpen(entry.id)}
-                    onFocus={() => setOpen(entry.id)}
+                    onClick={() => setOpen((current) => nextOpenRow(current, entry.id, hoverCapable))}
+                    onMouseEnter={hoverCapable ? () => setOpen(entry.id) : undefined}
+                    onFocus={hoverCapable ? () => setOpen(entry.id) : undefined}
                     className="group flex w-full items-center gap-5 py-5 text-left md:py-6"
                   >
                     <span className="w-8 shrink-0 font-display text-sm font-bold text-gold-ink">

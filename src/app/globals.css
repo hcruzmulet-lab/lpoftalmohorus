@@ -207,6 +207,32 @@
 
 /* ── Portada "A través del lente" ─────────────────────────────── */
 /* Geometría en px: la calcula LensHero (--W, --H, --gw, --gh, --cy, --lx, --rx, --r, --fs, --pw, --ph, --px, --py). */
+/* Valores de respaldo antes de que cargue JS: mismas fórmulas que LensHero.layout() */
+.lens-hero {
+  --W: 100vw;
+  --H: calc(100svh - 72px);
+  --gw: min(92vw, 560px);
+  --gh: calc(var(--gw) * 0.36667);
+  --cy: calc(var(--H) * 0.44);
+  --r: calc(var(--gw) * 0.15);
+  --rx: calc(50vw + var(--gw) * 0.25);
+  --lx: calc(50vw - var(--gw) * 0.25);
+  --fs: 23vw;
+  --ph: calc(var(--H) * 0.85);
+  --pw: calc(var(--ph) * 0.66719);
+  --px: calc(var(--rx) - var(--pw) * 0.47);
+  --py: calc(var(--cy) - var(--ph) * 0.33);
+}
+@media (min-width: 768px) {
+  .lens-hero {
+    --gw: min(66vw, calc(var(--H) * 1.3), 1200px);
+    --cy: calc(var(--H) * 0.46);
+    --fs: min(24vw, calc(var(--H) * 0.4), 440px);
+  }
+}
+@media (min-width: 1024px) {
+  .lens-hero { --ph: calc(var(--H) * 1.3); }
+}
 .lens-stage {
   background: radial-gradient(120% 90% at 50% 40%, #f7f4fb 0%, #ebe5f4 55%, #e2dbef 100%);
 }

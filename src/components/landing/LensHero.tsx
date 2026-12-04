@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { ArrowRight } from "lucide-react";
+import { heroFrame } from "@/lib/hero-motion";
 
 /*
  * Portada "A través del lente".
@@ -25,8 +26,6 @@ const FACE_X = 0.47;
 const FACE_Y = 0.33;
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
-const range = (p: number, a: number, b: number) => clamp((p - a) / (b - a));
-const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 function Glasses() {
   return (
@@ -106,6 +105,8 @@ function Glasses() {
 export function LensHero() {
   const root = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
+  const intro = useRef<HTMLDivElement>(null);
+  const scene = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const el = root.current;
@@ -113,6 +114,7 @@ export function LensHero() {
     if (!el || !box) return;
     let frame = 0;
     let maxScale = 12;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     const layout = () => {
       const W = box.clientWidth;
@@ -141,15 +143,17 @@ export function LensHero() {
       const total = el.offsetHeight - window.innerHeight;
       const p = total > 0 ? clamp(-rect.top / total) : 0;
 
-      const zoom = easeInOut(range(p, 0.1, 0.78));
-      const scale = Math.pow(maxScale, zoom);
-      const s = el.style;
-      s.setProperty("--s", scale.toFixed(4));
-      s.setProperty("--inv", (1 / scale).toFixed(5));
-      s.setProperty("--copy", (1 - range(p, 0, 0.12)).toFixed(3));
-      s.setProperty("--doc", range(p, 0.03, 0.16).toFixed(3));
-      s.setProperty("--frame", (1 - range(p, 0.36, 0.56)).toFixed(3));
-      s.setProperty("--reveal", range(p, 0.72, 0.9).toFixed(3));
+      const f = heroFrame(p, maxScale, reduced.matches);
+      const st = el.style;
+      st.setProperty("--s", f.scale.toFixed(4));
+      st.setProperty("--inv", (1 / f.scale).toFixed(5));
+      st.setProperty("--copy", f.copy.toFixed(3));
+      st.setProperty("--doc", f.doc.toFixed(3));
+      st.setProperty("--frame", f.frame.toFixed(3));
+      st.setProperty("--reveal", f.reveal.toFixed(3));
+      // Lo que no se ve no recibe foco ni clics.
+      if (intro.current) intro.current.inert = f.copyInert;
+      if (scene.current) scene.current.inert = f.sceneInert;
     };
 
     const onScroll = () => {
@@ -164,10 +168,12 @@ export function LensHero() {
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize);
+    reduced.addEventListener("change", onScroll);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
+      reduced.removeEventListener("change", onScroll);
     };
   }, []);
 
@@ -197,7 +203,7 @@ export function LensHero() {
               className="lens-photo"
             />
             <div className="lens-scene-fade" aria-hidden="true" />
-            <div className="lens-reveal lens-scene-copy">
+            <div ref={scene} inert className="lens-reveal lens-scene-copy">
               <p className="text-[13px] font-semibold uppercase tracking-[0.26em] text-horus-deep">
                 Dra. Yelín Vento Rojas · Oftalmóloga
               </p>
@@ -238,7 +244,7 @@ export function LensHero() {
         <p className="lens-copy lens-kicker pointer-events-none absolute inset-x-0 text-center text-[12px] font-semibold uppercase tracking-[0.32em] text-ink-soft md:text-[13px]">
           OFTALMO HORUS Center · Quito
         </p>
-        <div className="lens-copy lens-foot absolute inset-x-0 px-4 text-center">
+        <div ref={intro} className="lens-copy lens-foot absolute inset-x-0 px-4 text-center">
           <h1 className="mx-auto max-w-xl text-[17px] leading-relaxed text-ink-soft md:text-lg">
             Vea la vida con claridad, en manos de la Dra. Yelín Vento Rojas.
           </h1>
