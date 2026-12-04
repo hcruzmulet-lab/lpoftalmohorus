@@ -4,9 +4,9 @@ import { credentials, doctor } from "@/lib/content";
 import { Reveal } from "@/components/motion/Reveal";
 import { credentialIcons } from "./credentialIcons";
 
-export function DoctorStory() {
+export function DoctorStory({ id = "doctora", ctaHref = "#citas" }: { id?: string; ctaHref?: string } = {}) {
   return (
-    <section id="doctora" className="bg-[#f3efe9] py-16 md:py-20">
+    <section id={id} className="bg-[#f3efe9] py-16 md:py-20">
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 md:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
         <Reveal>
           <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-[#c1b9af]">
@@ -51,7 +51,7 @@ export function DoctorStory() {
           </Reveal>
 
           <a
-            href="#citas"
+            href={ctaHref}
             className="mt-10 inline-flex h-12 items-center gap-2 rounded-full bg-horus px-6 text-[15px] font-semibold text-white transition-colors hover:bg-horus-deep"
           >
             Agendar consulta con la doctora <ArrowRight className="size-[18px]" aria-hidden="true" />
