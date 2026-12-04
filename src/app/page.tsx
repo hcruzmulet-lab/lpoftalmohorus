@@ -1,6 +1,5 @@
 import {
   Header,
-  Services,
   Highlights,
   Technology,
   Specialist,
@@ -10,6 +9,7 @@ import {
   Footer,
 } from "@/components/landing";
 import { LensHero } from "@/components/landing/LensHero";
+import { ServicesEditorial } from "@/components/landing/ServicesEditorial";
 
 export default function Home() {
   return (
@@ -17,7 +17,7 @@ export default function Home() {
       <Header />
       <main>
         <LensHero />
-        <Services />
+        <ServicesEditorial />
         <Highlights />
         <Specialist />
         <Technology />
