@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { serviceCatalog, publishedTestimonials, equipment, credentials, testimonials } from "./content";
+import {
+  serviceCatalog,
+  publishedTestimonials,
+  equipment,
+  credentials,
+  testimonials,
+  surgeryFaqs,
+  surgerySteps,
+  opticaSteps,
+} from "./content";
 import { services } from "@/components/landing/site";
 
 describe("serviceCatalog", () => {
@@ -50,4 +59,15 @@ describe("publishedTestimonials", () => {
 it("keeps four equipment entries and four credentials", () => {
   expect(equipment).toHaveLength(4);
   expect(credentials).toHaveLength(4);
+});
+
+it("keeps the surgery FAQs and both process step lists", () => {
+  expect(surgeryFaqs.map((f) => f.q)).toEqual([
+    "¿La cirugía duele?",
+    "¿Cuánto dura la recuperación?",
+    "¿Necesito estudios antes?",
+    "¿Cómo agendo?",
+  ]);
+  expect(surgerySteps.map((s) => s.title)).toEqual(["Valoración", "Estudios", "Cirugía", "Controles"]);
+  expect(opticaSteps.map((s) => s.title)).toEqual(["Examen visual", "Elige tu montura", "Retira tus lentes"]);
 });

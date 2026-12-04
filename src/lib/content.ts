@@ -190,3 +190,41 @@ export const testimonials: Testimonial[] = [
 export function publishedTestimonials(list: Testimonial[] = testimonials): Testimonial[] {
   return list.filter((t) => t.published);
 }
+
+export type Faq = { q: string; a: string };
+
+// Borrador: validar con la Dra. antes del lanzamiento.
+export const surgeryFaqs: Faq[] = [
+  {
+    q: "¿La cirugía duele?",
+    a: "Se usa anestesia para que no sientas dolor durante el procedimiento. Después puede haber molestias leves que se controlan con las indicaciones que te damos.",
+  },
+  {
+    q: "¿Cuánto dura la recuperación?",
+    a: "Depende de la cirugía. En la valoración te explicamos los tiempos de tu caso y cuándo puedes volver a tus actividades.",
+  },
+  {
+    q: "¿Necesito estudios antes?",
+    a: "Sí. En la valoración definimos qué estudios necesitas para planificar la cirugía con seguridad.",
+  },
+  {
+    q: "¿Cómo agendo?",
+    a: "Completa el formulario y te escribimos por WhatsApp para coordinar tu valoración.",
+  },
+];
+
+export type Step = { title: string; text: string };
+
+// Borrador: validar con la Dra. antes del lanzamiento.
+export const surgerySteps: Step[] = [
+  { title: "Valoración", text: "Revisamos tu caso y te explicamos si la cirugía es para ti." },
+  { title: "Estudios", text: "Medimos tu ojo con equipos de diagnóstico para planificar con precisión." },
+  { title: "Cirugía", text: "La Dra. realiza el procedimiento con la técnica adecuada para tu caso." },
+  { title: "Controles", text: "Te acompañamos en la recuperación hasta el alta." },
+];
+
+export const opticaSteps: Step[] = [
+  { title: "Examen visual", text: "Medimos tu vista y revisamos la salud de tus ojos." },
+  { title: "Elige tu montura", text: "Te asesoramos con la montura y las lunas para tu receta." },
+  { title: "Retira tus lentes", text: "Te avisamos por WhatsApp cuando estén listos." },
+];
