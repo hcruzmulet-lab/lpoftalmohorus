@@ -3,7 +3,8 @@ import Image from "next/image";
 import { ArrowRight, ArrowUpRight, CalendarCheck } from "lucide-react";
 import { LeadForm } from "@/components/campaign/LeadForm";
 import { Iris } from "@/components/landing/Iris";
-import { credentials } from "@/components/landing/Specialist";
+import { credentials } from "@/lib/content";
+import { credentialIcons } from "@/components/landing/credentialIcons";
 import { btn } from "@/components/landing/site";
 import { drYelinFeatured, drYelinSocial } from "@/lib/campaigns";
 import { Reveal } from "@/components/motion/Reveal";
@@ -92,17 +93,20 @@ export default function DraYelinPage() {
               </p>
             </blockquote>
             <Reveal as="ul" stagger={80} className="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2">
-              {credentials.map((c) => (
+              {credentials.map((c) => {
+                const Icon = credentialIcons[c.icon];
+                return (
                 <li key={c.title} className="flex items-start gap-3.5">
                   <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-horus text-white">
-                    <c.icon className="size-5" aria-hidden="true" />
+                    <Icon className="size-5" aria-hidden="true" />
                   </span>
                   <span>
                     <span className="block font-semibold text-ink">{c.title}</span>
                     <span className="mt-1 block text-[15px] leading-snug text-ink-soft">{c.description}</span>
                   </span>
                 </li>
-              ))}
+                );
+              })}
             </Reveal>
           </div>
         </div>

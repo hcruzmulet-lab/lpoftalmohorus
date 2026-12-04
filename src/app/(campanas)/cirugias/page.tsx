@@ -3,7 +3,7 @@ import Image from "next/image";
 import { ArrowRight, Star } from "lucide-react";
 import { LeadForm } from "@/components/campaign/LeadForm";
 import { InterestButton } from "@/components/campaign/InterestButton";
-import { testimonials } from "@/components/landing/Testimonials";
+import { testimonials } from "@/lib/content";
 import { campaigns } from "@/lib/campaigns";
 import { Reveal } from "@/components/motion/Reveal";
 import { CountUp } from "@/components/motion/CountUp";
