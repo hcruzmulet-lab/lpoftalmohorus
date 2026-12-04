@@ -1,17 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Menu, X, Phone, Mail, Clock } from "lucide-react";
+import { Menu, X, Phone } from "lucide-react";
 import { Logo } from "./Logo";
 import { btn, contact } from "./site";
 import { cn } from "@/lib/utils";
 
 const navLinks = [
-  { name: "Inicio", href: "#inicio" },
   { name: "Servicios", href: "#servicios" },
-  { name: "Especialista", href: "#especialista" },
   { name: "Tecnología", href: "#tecnologia" },
-  { name: "Testimonios", href: "#testimonios" },
+  { name: "Óptica", href: "#optica" },
+  { name: "La doctora", href: "#doctora" },
   { name: "Contacto", href: "#citas" },
 ];
 
@@ -24,7 +23,7 @@ export function Header() {
     const onScroll = () => {
       setIsScrolled(window.scrollY > 40);
       // Sección activa: la última cuyo inicio ya pasó bajo la barra
-      let current = navLinks[0].href;
+      let current = "#inicio";
       for (const link of navLinks) {
         const el = document.querySelector(link.href);
         if (el && el.getBoundingClientRect().top <= 120) current = link.href;
@@ -38,36 +37,6 @@ export function Header() {
 
   return (
     <>
-      {/* Barra superior de información */}
-      <div className="hidden bg-horus-mist text-[13px] text-ink-soft md:block">
-        <div className="mx-auto flex h-10 max-w-7xl items-center justify-between px-6">
-          <div className="flex items-center gap-5">
-            <span>Tu visión, nuestra prioridad</span>
-            <span aria-hidden="true">·</span>
-            <span className="flex items-center gap-1.5">
-              <Clock className="size-3.5 text-horus" aria-hidden="true" />
-              Emergencias oculares 24/7
-            </span>
-          </div>
-          <div className="flex items-center gap-5">
-            <a
-              href={contact.phoneHref}
-              className="flex items-center gap-1.5 transition-colors hover:text-horus"
-            >
-              <Phone className="size-3.5 text-horus" aria-hidden="true" />
-              {contact.phoneDisplay}
-            </a>
-            <a
-              href={`mailto:${contact.email}`}
-              className="flex items-center gap-1.5 transition-colors hover:text-horus"
-            >
-              <Mail className="size-3.5 text-horus" aria-hidden="true" />
-              {contact.email}
-            </a>
-          </div>
-        </div>
-      </div>
-
       <header
         className={cn(
           "sticky top-0 z-50 bg-white transition-shadow duration-300",

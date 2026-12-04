@@ -1,15 +1,8 @@
 import type { Metadata } from "next";
-import { Sora, Figtree, Manrope } from "next/font/google";
+import { Figtree, Manrope } from "next/font/google";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
-
-const sora = Sora({
-  variable: "--font-sora",
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  display: "swap",
-});
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -58,7 +51,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es">
-      <body className={`${sora.variable} ${figtree.variable} ${manrope.variable} font-sans antialiased`}>
+      <body className={`${figtree.variable} ${manrope.variable} font-sans antialiased`}>
         <SmoothScroll />
         {children}
       </body>

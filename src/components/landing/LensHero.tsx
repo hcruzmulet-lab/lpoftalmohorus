@@ -201,7 +201,7 @@ export function LensHero() {
               <p className="text-[13px] font-semibold uppercase tracking-[0.26em] text-horus-deep">
                 Dra. Yelín Vento Rojas · Oftalmóloga
               </p>
-              <h2 className="mt-4 font-hero text-[clamp(2.1rem,4.4vw,4.1rem)] font-extrabold leading-[1.04] tracking-[-0.035em] text-ink">
+              <h2 className="mt-4 font-display text-[clamp(2.1rem,4.4vw,4.1rem)] font-extrabold leading-[1.04] tracking-[-0.035em] text-ink">
                 Tu visión, <em className="not-italic text-horus">en manos</em> de quien te cuida.
               </h2>
               <p className="mt-5 hidden max-w-md text-lg leading-relaxed text-ink-soft sm:block">
@@ -216,7 +216,7 @@ export function LensHero() {
                   Agendar valoración <ArrowRight className="size-[18px]" aria-hidden="true" />
                 </a>
                 <a
-                  href="#especialista"
+                  href="#doctora"
                   className="inline-flex h-12 items-center rounded-full border border-ink/25 bg-white/40 px-6 text-[15px] font-semibold text-ink transition-colors hover:border-ink/50"
                 >
                   Conocer a la doctora
