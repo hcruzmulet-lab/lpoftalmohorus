@@ -10,6 +10,7 @@ import {
 import { LensHero } from "@/components/landing/LensHero";
 import { ServicesEditorial } from "@/components/landing/ServicesEditorial";
 import { TechnologyGallery } from "@/components/landing/TechnologyGallery";
+import { OpticaStrip } from "@/components/landing/OpticaStrip";
 
 export default function Home() {
   return (
@@ -19,6 +20,7 @@ export default function Home() {
         <LensHero />
         <ServicesEditorial />
         <TechnologyGallery />
+        <OpticaStrip />
         <Highlights />
         <Specialist />
         <Testimonials />
