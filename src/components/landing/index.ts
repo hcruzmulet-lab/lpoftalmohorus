@@ -5,5 +5,6 @@ export { TechnologyGallery } from "./TechnologyGallery";
 export { OpticaStrip } from "./OpticaStrip";
 export { DoctorStory } from "./DoctorStory";
 export { Patients } from "./Patients";
+export { FaqList } from "./FaqList";
 export { Appointment } from "./Appointment";
 export { Footer } from "./Footer";

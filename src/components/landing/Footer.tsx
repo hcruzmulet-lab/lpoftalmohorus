@@ -1,7 +1,8 @@
-import { MapPin, Phone, Mail, Clock, Facebook, Instagram, Linkedin } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, Facebook, Instagram, Music2, type LucideIcon } from "lucide-react";
 import { Logo } from "./Logo";
 import { contact } from "./site";
 import { serviceCatalog } from "@/lib/content";
+import { drYelinSocial } from "@/lib/campaigns";
 
 const footerLinks = {
   menu: [
@@ -19,11 +20,17 @@ const footerLinks = {
   ],
 };
 
-const socialLinks = [
-  { icon: Facebook, href: "#", label: "Facebook" },
-  { icon: Instagram, href: "#", label: "Instagram" },
-  { icon: Linkedin, href: "#", label: "LinkedIn" },
-];
+const socialIcons: Record<string, LucideIcon> = {
+  Instagram,
+  TikTok: Music2,
+  Facebook,
+};
+
+const socialLinks = drYelinSocial.map((s) => ({
+  icon: socialIcons[s.network] ?? Instagram,
+  href: s.url,
+  label: s.network,
+}));
 
 export function Footer() {
   return (
@@ -44,7 +51,9 @@ export function Footer() {
                   key={s.label}
                   href={s.href}
                   aria-label={s.label}
-                  className="grid size-10 place-items-center rounded-[10px] bg-white/[0.08] transition-colors hover:bg-horus"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="grid size-10 place-items-center rounded-full bg-white/[0.08] transition-colors hover:bg-horus"
                 >
                   <s.icon className="size-[18px]" aria-hidden="true" />
                 </a>
