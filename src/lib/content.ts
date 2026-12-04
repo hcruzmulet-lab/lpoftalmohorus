@@ -137,7 +137,8 @@ export const credentials: Credential[] = [
 export const doctor = {
   name: "Dra. Yelín Vento Rojas",
   role: "Fundadora de OFTALMO HORUS Center",
-  bio: "Con más de 15 años dedicados a la oftalmología, la Dra. Vento Rojas ha transformado la vida de miles de pacientes en Ecuador. Su pasión por la excelencia médica y su compromiso con cada persona la llevaron a fundar un centro de referencia con estándares internacionales.",
+  // Provisional: ampliar con años de trayectoria y formación cuando la doctora los confirme.
+  bio: "La Dra. Vento Rojas es oftalmóloga y fundadora de OFTALMO HORUS Center. Su compromiso con cada persona la llevó a crear un centro con atención cercana y tecnología de diagnóstico, para acompañar a sus pacientes desde la primera consulta hasta su recuperación.",
   quote:
     "Mi misión es devolver la claridad visual a cada paciente, utilizando la mejor tecnología con un toque humano.",
 };

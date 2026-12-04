@@ -8,6 +8,7 @@ import {
   surgeryFaqs,
   surgerySteps,
   opticaSteps,
+  doctor,
 } from "./content";
 import { services } from "@/components/landing/site";
 
@@ -70,4 +71,8 @@ it("keeps the surgery FAQs and both process step lists", () => {
   ]);
   expect(surgerySteps.map((s) => s.title)).toEqual(["Valoración", "Estudios", "Cirugía", "Controles"]);
   expect(opticaSteps.map((s) => s.title)).toEqual(["Examen visual", "Elige tu montura", "Retira tus lentes"]);
+});
+
+it("doctor bio carries no unconfirmed figures", () => {
+  expect(doctor.bio).not.toMatch(/\d|miles/);
 });

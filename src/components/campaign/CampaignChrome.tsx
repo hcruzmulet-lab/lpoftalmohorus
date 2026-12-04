@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { Logo } from "@/components/landing/Logo";
 import { contact } from "@/components/landing/site";
-import { drYelinSocial } from "@/lib/campaigns";
+import { realSocialProfiles } from "@/lib/campaigns";
 
 const helloLink = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent("Hola, quisiera información.")}`;
 
@@ -40,7 +40,7 @@ export function CampaignFooter() {
         </p>
         <div className="flex flex-col gap-4 md:items-end">
           <ul className="flex flex-wrap gap-x-5 gap-y-2">
-            {drYelinSocial.map((s) => (
+            {realSocialProfiles().map((s) => (
               <li key={s.network}>
                 <a
                   href={s.url}

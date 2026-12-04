@@ -3,7 +3,7 @@ import Image from "next/image";
 import { ArrowRight, ArrowUpRight, CalendarCheck } from "lucide-react";
 import { LeadForm } from "@/components/campaign/LeadForm";
 import { DoctorStory } from "@/components/landing/DoctorStory";
-import { drYelinFeatured, drYelinSocial } from "@/lib/campaigns";
+import { drYelinFeatured, realSocialProfiles } from "@/lib/campaigns";
 import { Reveal } from "@/components/motion/Reveal";
 
 export const metadata: Metadata = {
@@ -20,6 +20,8 @@ export const metadata: Metadata = {
 };
 
 export default function DraYelinPage() {
+  // Las redes aparecen cuando estén cargados los perfiles reales.
+  const social = realSocialProfiles();
   return (
     <>
       {/* Portada */}
@@ -50,7 +52,7 @@ export default function DraYelinPage() {
                 <CalendarCheck className="size-[18px]" aria-hidden="true" />
                 Agendar consulta
               </a>
-              {drYelinSocial.map((s) => (
+              {social.map((s) => (
                 <a
                   key={s.network}
                   href={s.url}
@@ -110,6 +112,7 @@ export default function DraYelinPage() {
       )}
 
       {/* Redes */}
+      {social.length > 0 && (
       <section className="bg-white py-16 md:py-20">
         <div className="mx-auto max-w-7xl px-4 md:px-6">
           <p className="text-[13px] font-semibold uppercase tracking-[0.26em] text-horus">Redes</p>
@@ -117,7 +120,7 @@ export default function DraYelinPage() {
             Síguela en redes
           </h2>
           <Reveal as="ul" stagger={90} className="mt-10 grid gap-4 sm:grid-cols-3">
-            {drYelinSocial.map((s) => (
+            {social.map((s) => (
               <li key={s.network}>
                 <a
                   href={s.url}
@@ -136,6 +139,7 @@ export default function DraYelinPage() {
           </Reveal>
         </div>
       </section>
+      )}
 
       {/* Formulario */}
       <section className="bg-horus py-16 md:py-20">

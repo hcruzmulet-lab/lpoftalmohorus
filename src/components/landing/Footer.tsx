@@ -2,7 +2,7 @@ import { MapPin, Phone, Mail, Clock, Facebook, Instagram, Music2, type LucideIco
 import { Logo } from "./Logo";
 import { contact } from "./site";
 import { serviceCatalog } from "@/lib/content";
-import { drYelinSocial } from "@/lib/campaigns";
+import { realSocialProfiles } from "@/lib/campaigns";
 
 const footerLinks = {
   menu: [
@@ -26,7 +26,7 @@ const socialIcons: Record<string, LucideIcon> = {
   Facebook,
 };
 
-const socialLinks = drYelinSocial.map((s) => ({
+const socialLinks = realSocialProfiles().map((s) => ({
   icon: socialIcons[s.network] ?? Instagram,
   href: s.url,
   label: s.network,
@@ -45,6 +45,7 @@ export function Footer() {
               Centro oftalmológico en Quito dedicado a transformar vidas a
               través de la mejor atención visual.
             </p>
+            {socialLinks.length > 0 && (
             <div className="mt-6 flex gap-2">
               {socialLinks.map((s) => (
                 <a
@@ -59,6 +60,7 @@ export function Footer() {
                 </a>
               ))}
             </div>
+            )}
           </div>
 
           <nav aria-label="Menú del pie">
